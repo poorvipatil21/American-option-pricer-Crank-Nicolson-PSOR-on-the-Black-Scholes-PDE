@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fdm-options"
+version = "1.0.0"
+description = "American option pricing via finite-difference methods (Crank-Nicolson + PSOR) on the Black-Scholes PDE."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Poorvi Patil" }]
+keywords = ["quantitative-finance", "options", "finite-difference", "crank-nicolson", "psor", "black-scholes"]
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+]
+
+[project.optional-dependencies]
+fast = ["numba>=0.56"]
+plots = ["matplotlib>=3.5"]
+dev = ["pytest>=7.0", "matplotlib>=3.5", "numba>=0.56"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
